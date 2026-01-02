@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | Sathyastore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <a href="index.html"></a>
+            </div>
+
+            <nav>
+                <ul id="MenuItems">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="account.html">Account</a></li>
+                </ul>
+            </nav>
+
+            <a href="cart.html"><img src="images/cart.png" width="30"></a>
+        </div>
+    </div>
+
+    <div class="small-container cart-page">
+        <table id="cart-table">
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+            </tr>
+        </table>
+
+        <div id="empty-cart-message" style="text-align:center;color:#888;font-size:18px;display:none;margin-top:20px;">
+            Your cart is empty.
+        </div>
+
+        <div class="total-price">
+            <table>
+                <tr><td>Subtotal</td><td id="subtotal-val">$0.00</td></tr>
+                <tr><td>Tax</td><td id="tax-val">$0.00</td></tr>
+                <tr><td>Total</td><td id="total-val">$0.00</td></tr>
+            </table>
+
+            <button id="checkout-btn" style="margin-top:20px;padding:10px 30px;background:#ff523b;color:#fff;border:none;border-radius:5px;">Final Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        function renderCart() {
+            let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+            let table = document.getElementById("cart-table");
+
+            while (table.rows.length > 1) table.deleteRow(1);
+
+            if (cart.length === 0) {
+                document.getElementById("empty-cart-message").style.display = "block";
+            } else {
+                document.getElementById("empty-cart-message").style.display = "none";
+            }
+
+            let subtotal = 0;
+
+            cart.forEach((item, i) => {
+                let row = table.insertRow();
+
+                row.insertCell().innerHTML =
+                    `<div class="cart-info">
+                        <img src="${item.img}" width="80">
+                        <div>
+                            <p>${item.name}</p>
+                            <small>Price: $${item.price}</small><br>
+                            ${item.size !== "Select Size" ? `<small>Size: ${item.size}</small><br>` : ""}
+                            <a href="#" class="remove" data-i="${i}">Remove</a>
+                        </div>
+                    </div>`;
+
+                row.insertCell().innerHTML = `<input type="number" value="${item.qty}" min="1" class="qty" data-i="${i}">`;
+
+                let itemTotal = item.qty * item.price;
+                subtotal += itemTotal;
+
+                row.insertCell().innerHTML = `$${itemTotal.toFixed(2)}`;
+            });
+
+            let tax = subtotal * 0.15;
+            let total = subtotal + tax;
+
+            document.getElementById("subtotal-val").innerText = `$${subtotal.toFixed(2)}`;
+            document.getElementById("tax-val").innerText = `$${tax.toFixed(2)}`;
+            document.getElementById("total-val").innerText = `$${total.toFixed(2)}`;
+
+            document.querySelectorAll(".remove").forEach(btn => {
+                btn.onclick = () => {
+                    let i = btn.dataset.i;
+                    cart.splice(i, 1);
+                    localStorage.setItem("cart", JSON.stringify(cart));
+                    renderCart();
+                };
+            });
+
+            document.querySelectorAll(".qty").forEach(input => {
+                input.onchange = () => {
+                    let i = input.dataset.i;
+                    let v = parseInt(input.value);
+                    if (v < 1) v = 1;
+                    cart[i].qty = v;
+                    localStorage.setItem("cart", JSON.stringify(cart));
+                    renderCart();
+                };
+            });
+        }
+
+        document.getElementById("checkout-btn").onclick = () => {
+            if (JSON.parse(localStorage.getItem("cart") || "[]").length === 0) {
+                alert("Cart is empty!");
+            } else {
+                alert("Checkout Successful!");
+                localStorage.removeItem("cart");
+                renderCart();
+            }
+        };
+
+        renderCart();
+    </script>
+
+</body>
+</html>

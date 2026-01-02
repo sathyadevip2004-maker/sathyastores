@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Sathyastore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <a href="index.html"></a>
+            </div>
+            <nav>
+                <ul id="MenuItems">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="account.html">Account</a></li>
+                </ul>
+            </nav>
+            <a href="cart.html"><img src="images/cart.png" width="30"></a>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAILS -->
+    <div class="small-container single-product">
+        <div class="row">
+            <div class="col-2">
+                <img id="ProductImg" src="" width="100%">
+
+                <div class="small-img-row">
+                    <div class="small-img-col"><img class="small-img" src="" width="100%"></div>
+                    <div class="small-img-col"><img class="small-img" src="" width="100%"></div>
+                    <div class="small-img-col"><img class="small-img" src="" width="100%"></div>
+                    <div class="small-img-col"><img class="small-img" src="" width="100%"></div>
+                </div>
+            </div>
+
+            <div class="col-2">
+                <p>Home / Product</p>
+                <h1 id="pName"></h1>
+                <h4 id="pPrice"></h4>
+
+                <select>
+                    <option>Select Size</option>
+                    <option>XL</option>
+                    <option>L</option>
+                    <option>M</option>
+                    <option>S</option>
+                </select>
+
+                <input type="number" value="1">
+                <a href="#" id="add-to-cart-btn" class="btn">Add To Cart</a>
+
+                <h3>Product Details</h3>
+                <p id="pDesc"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const PRODUCTS = {
+            1: {
+                name: "Red Printed T-Shirt",
+                price: 50,
+                desc: "Soft cotton T-shirt perfect for daily use.",
+                images: ["product-1.jpg", "product-2.jpg", "product-3.jpg", "product-4.jpg"]
+            },
+            2: {
+                name: "Black HRX Shoes",
+                price: 80,
+                desc: "Comfortable running shoes with breathable mesh.",
+                images: ["product-5.jpg", "product-6.jpg"]
+            },
+            3: {
+                name: "Grey Track Pants",
+                price: 60,
+                desc: "Comfort-fit pants perfect for workouts.",
+                images: ["product-7.jpeg"]
+            },
+            4: {
+                name: "Navy Blue Polo",
+                price: 55,
+                desc: "Premium polo shirt with soft fabric.",
+                images: ["product-4.jpg"]
+            },
+            5:{
+                name: "Trendy pant",
+                price: 65,
+                desc: "Stylish analog wrist watch with leather strap.",
+                images: ["gymoutfit.jpg", "watch-1b.jpg", "watch-1c.jpg"]
+            },
+            6: {
+                name: "Printed Blue T-Shirt",
+                price: 45,
+                desc: "Soft breathable cotton T-shirt with modern design.",
+                images: ["product-8.jpg", "product-8-2.jpg"]
+            },
+            7: {
+                name: "Black Jeans",
+                price: 70,
+                desc: "Slim-fit stretch jeans ideal for daily wear.",
+                images: ["product-9.webp", "product-9-2.jpg"]
+            },
+            8: {
+                name: "White Sports Shoes",
+                price: 90,
+                desc: "Lightweight comfortable sports shoes for running.",
+                images: ["product-10.jpg", "product-10-2.jpg"]
+            },
+            9: {
+                name: "Grey Hoodie Jacket",
+                price: 75,
+                desc: "Warm hoodie made with premium fleece fabric.",
+                images: ["hoodies-1.jpg", "hoodie-1b.jpg"]
+            },
+            10: {
+                name: "Black modern shoe",
+                price: 120,
+                desc: "Give more smart look and handsome look.",
+                images: ["shoe1.jpg", "shoe1b.jpg"]
+            },
+            11: {
+                name: "Green Cotton Tee",
+                price: 35,
+                desc: "Pure cotton T-shirt with comfortable stitching.",
+                images: ["tshirt-1.jpg"]
+            },
+            12: {
+                name: "Casual Fit Pants",
+                price: 68,
+                desc: "Soft fabric pants with comfortable fitting.",
+                images: ["pants-1.jpg", "pants-1b.jpg"]
+            }
+        
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+        const product = PRODUCTS[id];
+
+        if (product) {
+            document.getElementById("pName").innerText = product.name;
+            document.getElementById("pPrice").innerText = "$" + product.price;
+            document.getElementById("pDesc").innerText = product.desc;
+
+            const mainImg = document.getElementById("ProductImg");
+            const smallImgs = document.querySelectorAll(".small-img");
+
+            mainImg.src = "images/" + product.images[0];
+
+            smallImgs.forEach((img, index) => {
+                img.src = "images/" + (product.images[index] || product.images[0]);
+                img.onclick = () => { mainImg.src = img.src; };
+            });
+        }
+
+        document.getElementById("add-to-cart-btn").addEventListener("click", function (e) {
+            e.preventDefault();
+
+            const name = product.name;
+            const price = product.price;
+            const img = document.getElementById("ProductImg").src;
+            const qty = parseInt(document.querySelector('input[type="number"]').value);
+            const size = document.querySelector("select").value;
+
+            const newProduct = { name, price, img, qty, size };
+
+            let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+            let existing = cart.find(p => p.name === name && p.size === size);
+            existing ? existing.qty += qty : cart.push(newProduct);
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert("Added to cart!");
+        });
+    </script>
+
+</body>
+</html>

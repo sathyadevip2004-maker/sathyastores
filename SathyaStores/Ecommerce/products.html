@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products | Sathyastore</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <a href="index.html"></a>
+            </div>
+            <nav>
+                <ul id="MenuItems">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="account.html">Account</a></li>
+                </ul>
+            </nav>
+            <a href="cart.html"><img src="images/cart.png" width="30"></a>
+            <img src="images/menu.png" class="menu-icon" onclick="menutoggle()">
+        </div>
+    </div>
+
+    <!-- PRODUCT LIST -->
+    <div class="small-container">
+        <div class="row row-2">
+            <h2>All Products</h2>
+
+            <!-- Category Filter -->
+            <select id="categoryFilter">
+                <option value="all">All</option>
+                <option value="tshirt">T-Shirts</option>
+                <option value="shoes">Shoes</option>
+                <option value="pants">Pants</option>
+            </select>
+        </div>
+
+        <div class="row">
+
+            <!-- Product 1 -->
+            <div class="col-4" data-category="tshirt" data-id="1">
+                <a href="product_details.html?id=1">
+                    <img src="images/product-1.jpg">
+                </a>
+                <h4>Red Printed T-Shirt</h4>
+                <div class="rating">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star-o"></i>
+                </div>
+                <p>$50.00</p>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="col-4" data-category="shoes" data-id="2">
+                <a href="product_details.html?id=2">
+                    <img src="images/product-5.jpg">
+                </a>
+                <h4>Black HRX Shoes</h4>
+                <div class="rating">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star-o"></i>
+                </div>
+                <p>$80.00</p>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="col-4" data-category="pants" data-id="3">
+                <a href="product_details.html?id=3">
+                    <img src="images/product-7.jpeg">
+                </a>
+                <h4>Black Jeans</h4>
+                <div class="rating">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star-o"></i>
+                </div>
+                <p>$60.00</p>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="col-4" data-category="tshirt" data-id="4">
+                <a href="product_details.html?id=4">
+                    <img src="images/product-4.jpg">
+                </a>
+                <h4>Navy Blue Polo</h4>
+                <div class="rating">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star-o"></i>
+                </div>
+                <p>$55.00</p>
+            </div>
+
+
+            <!-- Product 5 -->
+            <div class="col-4" data-category="watch" data-id="5">
+                <a href="product_details.html?id=5">
+                    <img src="images/gymoutfit.jpg">
+                </a>
+                <h4>Trendy pant</h4>
+                <div class="rating">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i><i class="fa fa-star-half-o"></i>
+                    <i class="fa fa-star-o"></i>
+                </div>
+                <p>$65.00</p>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="col-4" data-category="tshirt" data-id="6">
+                <a href="product_details.html?id=6">
+                    <img src="images/product-8.jpg">
+                </a>
+                <h4>Printed Blue T-Shirt</h4>
+                <div class="rating">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star-o"></i>
+                </div>
+                <p>$45.00</p>
+            </div>
+
+            <!-- Product 7 -->
+            <div class="col-4" data-category="pants" data-id="7">
+                <a href="product_details.html?id=7">
+                    <img src="images/product-9.webp">
+                </a>
+                <h4>Jeans</h4>
+                <div class="rating">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i><i class="fa fa-star-o"></i>
+                    <i class="fa fa-star-o"></i>
+                </div>
+                <p>$70.00</p>
+            </div>
+
+            <!-- Product 8 -->
+            <div class="col-4" data-category="shoes" data-id="8">
+                <a href="product_details.html?id=8">
+                    <img src="images/product-10.jpg">
+                </a>
+                <h4>White Sports Shoes</h4>
+                <div class="rating">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i><i class="fa fa-star-o"></i>
+                    <i class="fa fa-star-o"></i>
+                </div>
+                <p>$90.00</p>
+            </div>
+
+            <!-- Product 9 -->
+            <div class="col-4" data-category="hoodie" data-id="9">
+                <a href="product_details.html?id=9">
+                    <img src="images/hoodies-1.jpg">
+                </a>
+                <h4>Grey Hoodie Jacket</h4>
+                <div class="rating">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i><i class="fa fa-star-half-o"></i>
+                    <i class="fa fa-star-o"></i>
+                </div>
+                <p>$75.00</p>
+            </div>
+
+            <!-- Product 10 -->
+            <div class="col-4" data-category="watch" data-id="10">
+                <a href="product_details.html?id=10">
+                    <img src="images/shoe1.jpg">
+                </a>
+                <h4>Black modern shoe</h4>
+                <div class="rating">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i><i class="fa fa-star-o"></i>
+                    <i class="fa fa-star-o"></i>
+                </div>
+                <p>$120.00</p>
+            </div>
+
+            <!-- Product 11 -->
+            <div class="col-4" data-category="tshirt" data-id="11">
+                <a href="product_details.html?id=11">
+                    <img src="images/tshirt-1.jpg">
+                </a>
+                <h4>Green Cotton Tee</h4>
+                <div class="rating">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star-o"></i>
+                </div>
+                <p>$35.00</p>
+            </div>
+
+            <!-- Product 12 -->
+            <div class="col-4" data-category="pants" data-id="12">
+                <a href="product_details.html?id=12">
+                    <img src="images/pants-1.jpg">
+                </a>
+                <h4>Casual Fit Pants</h4>
+                <div class="rating">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star-half-o"></i>
+                </div>
+                <p>$68.00</p>
+            </div>
+
+        </div>
+    </div>
+<!-- Footer -->
+<div class="footer">
+  <div class="container">
+    <div class="row">
+
+      <div class="footer-col-2">
+        <p>
+          Our Purpose Is To Sustainably Make the Pleasure and Benefits of
+          Sports Accessible to the Many.
+        </p>
+      </div>
+
+      <div class="footer-col-4">
+        <h3>Follow Us</h3>
+        <ul style="list-style:none; padding-left:0;">
+          <li><i class="bi bi-facebook"></i> Facebook</li>
+          <li><i class="bi bi-twitter"></i> Twitter</li>
+          <li><i class="bi bi-instagram"></i> Instagram</li>
+          <li><i class="bi bi-youtube"></i> Youtube</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- Center Alignment Added -->
+    <div class="row">
+      <div class="col-12 text-center">
+        <p>Copyright &copy; &reg; Since 2025</p>
+        <p>Developed by SathyadeviPadmanaban</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+    <!-- MENU JS -->
+    <script>
+        let MenuItems = document.getElementById("MenuItems");
+        MenuItems.style.maxHeight = "0px";
+        function menutoggle() {
+            MenuItems.style.maxHeight = MenuItems.style.maxHeight === "0px" ? "200px" : "0px";
+        }
+    </script>
+
+    <!-- CATEGORY FILTER -->
+    <script>
+        const filter = document.getElementById("categoryFilter");
+        const items = document.querySelectorAll(".col-4");
+
+        filter.addEventListener("change", () => {
+            items.forEach(item => {
+                item.style.display =
+                    filter.value === "all" || item.dataset.category === filter.value
+                        ? "block"
+                        : "none";
+            });
+        });
+    </script>
+
+</body>
+</html>
